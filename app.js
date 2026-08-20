@@ -28,10 +28,8 @@ function initializeApp() {
     if (userId) {
         // Load user profile
         loadUserProfile(userId);
-    } else {
-        // Show profile page for new users
-        navigateTo('profile');
     }
+    // Allow users to start without a profile - they can navigate freely
 
     // Handle hash changes for routing
     window.addEventListener('hashchange', handleRouting);
@@ -290,12 +288,6 @@ async function findProfileByEmail() {
 async function generatePath() {
     const userId = localStorage.getItem(LS_USER_ID);
 
-    if (!userId) {
-        showAlert('Please create your profile first', 'error');
-        navigateTo('profile');
-        return;
-    }
-
     const skillText = document.getElementById('skill-text').value.trim();
     const goalText = document.getElementById('goal-text').value.trim();
     const interestsText = document.getElementById('interests-text').value.trim();
@@ -320,7 +312,7 @@ async function generatePath() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                user_id: userId,
+                user_id: userId || 'guest',
                 skill_text: skillText,
                 goal_text: goalText,
                 interests: interests,
@@ -409,7 +401,14 @@ function renderCourseCard(course, roadmapId = null) {
 
 async function saveCurrentRoadmap() {
     const userId = localStorage.getItem(LS_USER_ID);
-    if (!userId || !window.currentGeneratedPath) {
+
+    if (!userId) {
+        showAlert('Please create a profile first to save roadmaps', 'error');
+        navigateTo('profile');
+        return;
+    }
+
+    if (!window.currentGeneratedPath) {
         showAlert('No path to save', 'error');
         return;
     }

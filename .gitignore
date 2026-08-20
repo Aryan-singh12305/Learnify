@@ -1,2 +1,14 @@
 .env
-backup
+.env.*
+!.env.example
+
+backup/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local development and generated files
+.pytest_cache/
+.mypy_cache/
+*.log

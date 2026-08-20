@@ -55,14 +55,18 @@ cp .env.example .env
 
 Required environment variables:
 ```bash
-MONGODB_URI=mongodb+srv://user:password@cluster.mongodb.net/?retryWrites=true&w=majority
+# Keep this value only in .env; never commit credentials or API keys.
+MONGODB_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/?retryWrites=true&w=majority
 DB_NAME=learning_path_db
 COLLECTION_NAME=courses
 EMBED_MODEL=all-MiniLM-L6-v2
 TOP_K=15
-ADMIN_TOKEN=your_secret_token_here
+ADMIN_TOKEN=<generate-a-local-admin-token>
 TARGET_WEEKS=8
 ```
+
+`.env` is ignored by Git. If a MongoDB or API credential has ever been shared
+or committed, rotate it before using the repository in production.
 
 4. **Insert sample course data** (if not already done)
 ```bash
